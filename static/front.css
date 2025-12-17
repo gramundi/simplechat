@@ -1,0 +1,181 @@
+/* ---------------------------------- */
+/* 1. Global Reset and Layout Setup */
+/* ---------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    /* Ensures the root elements fill the viewport */
+    height: 100%; 
+    margin: 0;
+}
+
+body {
+    /* Centers content and sets background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5; 
+}
+
+/* ---------------------------------- */
+/* 2. Main Chat Container (#chat-container) */
+/* ---------------------------------- */
+
+#chat-container {
+    width: 100%; 
+    
+    /* CRITICAL FIX: Forces the container to take 85% of viewport height */
+    height: 85vh; 
+    max-height: 800px;
+    
+    background-color: #743131;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    
+    /* CRITICAL: Sets up the vertical flex layout */
+    display: flex;
+    flex-direction: column; 
+    overflow: hidden; /* Clips any content outside the bounds */
+}
+
+/* Header Styling */
+#chat-container h1 {
+    padding: 15px;
+    background-color: #007bff; /* Primary blue header */
+    color: white;
+    font-size: 1.4em;
+    text-align: center;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* ---------------------------------- */
+/* 3. Scrollable Message Area (#messages .chat-box) */
+/* ---------------------------------- */
+
+.chat-box {
+    /* CRITICAL: Fills all available vertical space */
+    flex-grow: 1; 
+    
+    padding: 10px;
+    overflow-y: auto; /* Enables vertical scrolling */
+    
+    /* Use flex for messages inside (optional, but good practice) */
+    display: flex;
+    /*flex-direction: column;
+    gap: 10px; /* Space between message bubbles */
+}
+
+/* Scrollbar styling for a cleaner look (optional) */
+.chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background-color: #ced4da;
+    border-radius: 3px;
+}
+
+/* ---------------------------------- */
+/* 4. Input and Button Styling */
+/* ---------------------------------- */
+
+/* Wrapper for input and button, positioned at the bottom */
+#chat-container input,
+/* ---------------------------------- */
+/* 4. Input Row Wrapper (New) */
+/* ---------------------------------- */
+.input-row {
+    display: flex; /* Ensure horizontal flex layout is active */
+    width: 100%; /* Ensure it spans the full width of the chat container */
+    padding: 15px;
+    gap: 10px;
+    border-top: 1px solid #1e4063;
+    background-color: #f8f9fa;
+}
+
+#user-input {
+ /* CRITICAL: Takes ALL available horizontal space in the .input-row */
+    flex-grow: 1; /* This is the main directive */
+    
+    /* NEW AGGRESSIVE WIDTH RESET */
+    width: auto !important; /* Forces the browser to calculate width dynamically */
+    min-width: 0; /* Ensures the flex item doesn't get a minimum size that prevents shrinking the button */
+    
+    /* Remove previous conflicting margins */
+    margin: 0; 
+    padding: 12px 15px; /* Add internal padding */
+    border-radius: 20px;
+    outline: none;
+}
+
+#chat-container button {
+    /* Button styling */
+    background-color: #28a745; 
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    
+    /* Remove previous conflicting margins */
+    margin: 0; 
+    
+    /* Keep a reasonable, fixed width */
+    width: 70px; 
+    transition: background-color 0.2s;
+}
+
+#chat-container button:hover {
+    background-color: #1e7e34;
+}
+
+
+/* Since input and button are direct children of #chat-container, 
+   we can align them on the bottom using this property on the container itself */
+#chat-container {
+    /* ... (Existing properties) ... */
+    /* Use a custom alignment for the bottom row */
+    align-items: center;
+}
+
+/* ---------------------------------- */
+/* 5. Message Bubble Styling (Based on script.js injection) */
+/* ---------------------------------- */
+
+/* Individual message structure assumed to be inserted by script.js */
+.message {
+    display: flex;
+    max-width: 80%;
+}
+
+.user-message {
+    align-self: flex-end; /* User messages go right */
+}
+
+.ai-message {
+    align-self: flex-start; /* AI messages stay left */
+}
+
+.user-message .bubble {
+    background-color: #007bff; 
+    color: white;
+    border-radius: 15px 15px 5px 15px;
+}
+
+.ai-message .bubble {
+    background-color: #e9ecef;
+    color: #333;
+    border-radius: 15px 15px 15px 5px;
+}
+
+.bubble {
+    padding: 10px 15px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
